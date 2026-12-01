@@ -1,0 +1,106 @@
+@model ReservationViewModel
+@{
+    ViewData["Title"] = "Create Reservation";
+    ViewData["ActivePage"] = "Reservations";
+    var tables = ViewData["Tables"] as List<DiningTable> ?? new List<DiningTable>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="text-h2 font-display text-ink mb-1">Create Reservation</h1>
+        <p class="text-small text-fog mb-0">Book a table for your visit</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 5 19 12 12 19"></path></svg>
+        Back to Reservations
+    </a>
+</div>
+
+<div class="card p-4">
+    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            Please correct the following errors:
+            <ul class="mb-0 mt-2">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <label asp-for="GuestFirstName" class="form-label">First Name</label>
+                <input asp-for="GuestFirstName" class="form-control" />
+                <span asp-validation-for="GuestFirstName" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="GuestLastName" class="form-label">Last Name</label>
+                <input asp-for="GuestLastName" class="form-control" />
+                <span asp-validation-for="GuestLastName" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="GuestPhoneNumber" class="form-label">Phone Number</label>
+                <input asp-for="GuestPhoneNumber" class="form-control" type="tel" />
+                <span asp-validation-for="GuestPhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="GuestEmail" class="form-label">Email Address</label>
+                <input asp-for="GuestEmail" class="form-control" type="email" />
+                <span asp-validation-for="GuestEmail" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="TableId" class="form-label">Table</label>
+                <select asp-for="TableId" class="form-select">
+                    <option value="">Select a table</option>
+                    @foreach (var t in tables)
+                    {
+                        if (Model.TableId == t.TableId)
+                        {
+                            <option value="@t.TableId" selected>Table @t.TableNumber</option>
+                        }
+                        else
+                        {
+                            <option value="@t.TableId">Table @t.TableNumber</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="TableId" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ReservationDate" class="form-label">Date</label>
+                <input asp-for="ReservationDate" class="form-control" type="date" />
+                <span asp-validation-for="ReservationDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="StartTime" class="form-label">Start Time</label>
+                <input asp-for="StartTime" class="form-control" type="time" />
+                <span asp-validation-for="StartTime" class="text-danger"></span>
+                <div class="form-text text-fog">End time is calculated automatically (start + 2 hours).</div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="PartySize" class="form-label">Party Size</label>
+                <input asp-for="PartySize" class="form-control" type="number" min="1" />
+                <span asp-validation-for="PartySize" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-3">
+            <button type="submit" class="btn btn-gold">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></path></svg>
+                Create Reservation
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,73 @@
+@model OccupancyResult
+@{
+    ViewData["Title"] = "Point-in-Time Occupancy";
+    var occDate = ViewData["OccupancyDate"] as string ?? DateTime.Today.ToString("yyyy-MM-dd");
+    var occTime = ViewData["OccupancyTime"] as string ?? "12:00";
+}
+
+<h2>Point-in-Time Occupancy</h2>
+
+@if (ViewData["HasReport"] as bool? != true || Model == null)
+{
+    <div class="alert alert-warning">
+        No occupancy data available.
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Back to Reports</a>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <form asp-action="Occupancy" method="get" class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <input type="date" name="date" class="form-control" value="@occDate" />
+                </div>
+                <div class="col-md-3">
+                    <input type="time" name="time" class="form-control" value="@occTime" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Calculate</button>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <a asp-action="Occupancy" class="btn btn-outline-secondary w-100">Now</a>
+                </div>
+            </form>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="card text-center bg-primary text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">Occupancy</h5>
+                            <h3>@Model.OccupancyPercent%</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center bg-info">
+                        <div class="card-body">
+                            <h5 class="card-title">Occupied Tables</h5>
+                            <h3>@Model.OccupiedTables</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center bg-secondary">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Active Tables</h5>
+                            <h3>@Model.TotalActiveTables</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-4">
+                <strong>Definition:</strong> Occupancy (%) = (Occupied Active Tables / Total Active Tables) × 100.
+                An occupied table is an active table with a non-terminal reservation (Pending, Confirmed,
+                Checked In, Seated, or Completed) overlapping the selected time. Cancelled and No-show
+                reservations do not count as occupied.
+            </div>
+
+            <a asp-action="Index" class="btn btn-secondary">Back to Reports</a>
+        </div>
+    </div>
+}

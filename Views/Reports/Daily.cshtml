@@ -1,0 +1,211 @@
+@model DailyReport
+@{
+    ViewData["Title"] = "Daily Report";
+    ViewData["ActivePage"] = "Reports";
+    var reportDate = ViewData["ReportDate"] as string ?? DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="text-h2 font-display text-ink mb-1">Daily Report</h1>
+        <p class="text-small text-fog mb-0">Operational summary for @reportDate</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        Back to Reports
+    </a>
+</div>
+
+@if (ViewData["HasReport"] as bool? != true || Model == null)
+{
+    <div class="card p-4">
+        <div class="alert alert-warning">
+            No report data available.
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Reports</a>
+    </div>
+}
+
+@if (ViewData["HasReport"] as bool? == true && Model != null)
+{
+    <div class="card p-0">
+        <div class="card-body p-4">
+            @if (TempData["SuccessMessage"] is string successMessage)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @successMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="Daily" method="get" class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <input type="date" name="date" class="form-control" value="@reportDate" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-gold w-100">View Report</button>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <a asp-action="Daily" class="btn btn-outline-secondary w-100">Today</a>
+                </div>
+            </form>
+
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Total Reservations</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@Model.TotalReservations</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#9733;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Expected Guests</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@Model.TotalExpectedGuests</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#9733;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Completed</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@Model.CompletedReservations</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#10003;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Cancelled / No-show</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@(Model.CancelledReservations + Model.NoShowReservations)</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#10007;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Pending</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@Model.PendingReservations</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#9888;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Confirmed</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@Model.ConfirmedReservations</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#9989;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Checked In</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@Model.CheckedInReservations</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#128170;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-caption text-fog uppercase mb-1">Seated</p>
+                                <h3 class="text-h3 font-display text-ink mb-0">@Model.SeatedReservations</h3>
+                            </div>
+                            <div class="rounded-md bg-gold/10 p-3 text-gold">
+                                <span class="text-gold">&#9998;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header bg-paper border-bottom border-gold/20">
+                    <h5 class="mb-0 text-ink font-display">Occupancy</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <p class="text-caption text-fog uppercase mb-1">Total Active Tables</p>
+                            <h3 class="text-h3 font-display text-ink mb-0">@Model.Occupancy.TotalActiveTables</h3>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="text-caption text-fog uppercase mb-1">Peak Occupied Tables</p>
+                            <h3 class="text-h3 font-display text-ink mb-0">@Model.Occupancy.PeakOccupiedTables</h3>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="text-caption text-fog uppercase mb-1">Peak Occupancy</p>
+                            <h3 class="text-h3 font-display text-ink mb-0">@Model.Occupancy.PeakOccupancyPercent%</h3>
+                        </div>
+                    </div>
+                    <div class="table-responsive mt-3">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Time</th>
+                                    <th class="text-center">Occupied Tables</th>
+                                    <th class="text-center">Occupancy %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var sample in Model.Occupancy.TimeSamples)
+                                {
+                                    <tr>
+                                        <td class="text-small text-fog">@sample.Time.ToString(@"hh\:mm")</td>
+                                        <td class="text-center">@sample.OccupiedTables</td>
+                                        <td class="text-center">@sample.OccupancyPercent%</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a asp-action="ExportDaily" class="btn btn-gold">Export to CSV</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to Reports</a>
+            </div>
+        </div>
+    </div>
+}

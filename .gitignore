@@ -1,0 +1,68 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.iml
+
+# JetBrains IDEs
+.idea/
+*.DotSettings.user
+
+# .NET test and coverage output
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+CoverageReport/
+
+# NuGet packages and caches
+packages/
+*.nupkg
+*.snupkg
+
+# SQLite database and runtime files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+
+# Application-generated backups
+Data/Backups/
+wwwroot/backups/
+
+# Local configuration and secrets
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.Development.json
+**/*.Development.local.json
+.env
+.env.*
+*.pfx
+*.p12
+
+# Python tooling and virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Operating system and temporary files
+.DS_Store
+Thumbs.db
+$RECYCLE.BIN/
+*.tmp
+*.temp
+*.log

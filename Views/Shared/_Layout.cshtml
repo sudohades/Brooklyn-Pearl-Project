@@ -1,0 +1,140 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Brooklyn Pearl Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-paper text-ink @if (!User.Identity!.IsAuthenticated) { <text>no-sidebar</text> }">
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <header class="public-header">
+            <div class="container-site d-flex align-items-center justify-content-between py-3">
+                <a class="public-brand" asp-controller="Home" asp-action="Index">Brooklyn Pearl <span class="gold-dot"></span></a>
+                <nav class="d-flex align-items-center gap-2" aria-label="Public navigation">
+                    <a class="btn btn-outline-secondary btn-sm" asp-controller="Reservations" asp-action="Index">Reservations</a>
+                    <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Login">Staff Login</a>
+                </nav>
+            </div>
+        </header>
+    }
+    @if (User.Identity.IsAuthenticated)
+    {
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="sidebar-backdrop"></div>
+        <aside class="sidebar">
+        <a class="brand" href="@Url.Action("Index", "Home")">
+            Brooklyn Pearl
+            <span class="gold-dot"></span>
+        </a>
+        <nav>
+            @if (User.IsInRole("Receptionist"))
+            {
+                <a class="nav-link @(string.Equals(ViewData["ActivePage"]?.ToString(), "Guests", StringComparison.Ordinal) ? "active" : "")" href="@Url.Action("Index", "Guests")">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Guests
+                </a>
+            }
+            @if (User.IsInRole("Receptionist") || User.IsInRole("Restaurant Staff"))
+            {
+                <a class="nav-link @(string.Equals(ViewData["ActivePage"]?.ToString(), "Tables", StringComparison.Ordinal) ? "active" : "")" href="@Url.Action("Index", "Tables")">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="3" x2="8" y2="17"></line><line x1="12" y1="3" x2="12" y2="17"></line><line x1="16" y1="3" x2="16" y2="17"></line></svg>
+                    Dining Tables
+                </a>
+                <a class="nav-link @(string.Equals(ViewData["ActivePage"]?.ToString(), "Reservations", StringComparison.Ordinal) ? "active" : "")" href="@Url.Action("Index", "Reservations")">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Reservations
+                </a>
+            }
+            @if (User.IsInRole("Manager"))
+            {
+                <a class="nav-link @(string.Equals(ViewData["ActivePage"]?.ToString(), "Reports", StringComparison.Ordinal) ? "active" : "")" href="@Url.Action("Index", "Reports")">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="4"></line><line x1="10" y1="20" x2="10" y2="4"></line><line x1="6" y1="20" x2="6" y2="2"></line></svg>
+                    Reports
+                </a>
+                <a class="nav-link @(string.Equals(ViewData["ActivePage"]?.ToString(), "DataManagement", StringComparison.Ordinal) ? "active" : "")" href="@Url.Action("Index", "DataManagement")">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Data Management
+                </a>
+                <a class="nav-link" href="@Url.Action("Register", "Account")">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 1 6.32 15.29A1 1 0 0 1 17.77 25H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h10a2 2 0 0 0 2-2H5a2 2 0 0 1-2-2v-6a2 2 0 0 0 2-2h2a2 2 0 0 0 2-2h2a2 2 0 0 0 2-2"></path><polyline points="12 6 9 9 14 9"></polyline></svg>
+                    Register Staff
+                </a>
+            }
+        </nav>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="user-section">
+                <div class="user-info">
+                    <div>
+                        <div class="user-caption">Signed in as</div>
+                        <div class="font-display text-h3 text-cream">@User.Identity.Name</div>
+                        @if (User.IsInRole("Manager"))
+                        {
+                            <div class="user-role">MANAGER</div>
+                        }
+                        else if (User.IsInRole("Receptionist"))
+                        {
+                            <div class="user-role">RECEPTIONIST</div>
+                        }
+                        else if (User.IsInRole("Restaurant Staff"))
+                        {
+                            <div class="user-role">RESTAURANT STAFF</div>
+                        }
+                        else
+                        {
+                            <div class="user-role">STAFF</div>
+                        }
+                    </div>
+                </div>
+                <form asp-action="Logout" asp-controller="Account" method="post" class="signout-form">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-link signout">Sign out</button>
+                </form>
+            </div>
+        }
+    </aside>
+    }
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var toggle = document.querySelector('.menu-toggle');
+            var sidebar = document.querySelector('.sidebar');
+            var backdrop = document.querySelector('.sidebar-backdrop');
+            if (!toggle || !sidebar || !backdrop) return;
+            function openMenu() {
+                sidebar.classList.add('open');
+                backdrop.classList.add('open');
+                toggle.setAttribute('aria-expanded', 'true');
+            }
+            function closeMenu() {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+            toggle.addEventListener('click', function () {
+                if (sidebar.classList.contains('open')) closeMenu(); else openMenu();
+            });
+            backdrop.addEventListener('click', closeMenu);
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

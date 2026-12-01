@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Receptionist Dashboard — Brooklyn Pearl";
+    ViewData["ActivePage"] = "Receptionist";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1 class="text-h2 font-display text-ink mb-1">Receptionist Dashboard</h1>
+        <p class="text-small text-fog mb-0">Manage guests, tables, and reservations from here.</p>
+    </div>
+</div>
+
+<div class="card p-4 mb-4">
+    <h2 class="text-h3 font-display text-ink mb-3">Quick actions</h2>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a asp-action="Index" asp-controller="Guests" class="btn btn-primary w-100">
+                Manage Guests
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-action="Index" asp-controller="Reservations" class="btn btn-outline-primary w-100">
+                Reservations
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-action="Index" asp-controller="Tables" class="btn btn-outline-primary w-100">
+                Dining Tables
+            </a>
+        </div>
+    </div>
+</div>

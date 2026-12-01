@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Manager Dashboard — Brooklyn Pearl";
+    ViewData["ActivePage"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1 class="text-h2 font-display text-ink mb-1">Manager Dashboard</h1>
+        <p class="text-small text-fog mb-0">Welcome back. Manage the resort from here.</p>
+    </div>
+</div>
+
+<div class="card p-4 mb-4">
+    <h2 class="text-h3 font-display text-ink mb-3">Quick actions</h2>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a asp-action="Index" asp-controller="Reports" class="btn btn-primary w-100">
+                View Reports
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-action="Index" asp-controller="DataManagement" class="btn btn-outline-primary w-100">
+                Data Management
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-action="Register" asp-controller="Account" class="btn btn-outline-primary w-100">
+                Register Staff
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Brooklyn Pearl — Eat, Swim, Play, Stay";
+    ViewData["ActivePage"] = "Home";
+}
+
+<!-- Hero section -->
+<section class="hero">
+    <div class="hero-image">
+        <img src="~/images/hero-welcome.jpg" alt="Brooklyn Pearl Resort — arriving at the grounds" class="hero-img" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-kicker">
+            <span class="kicker-dot"></span>A social community taking shape
+        </p>
+        <h1 class="hero-title">Brooklyn Pearl</h1>
+        <p class="hero-pillars">
+            <span class="pillar-item"><span>Eat</span><span class="pillar-dot"></span></span>
+            <span class="pillar-item"><span>Swim</span><span class="pillar-dot"></span></span>
+            <span class="pillar-item"><span>Play</span><span class="pillar-dot"></span></span>
+            <span class="pillar-item"><span>Stay</span></span>
+        </p>
+        <p class="hero-desc">
+            Somewhere to gather, to celebrate and to slow down — with people worth doing it with. Four simple pleasures, shared: a table, the water, time to play, and a room worth staying for.
+        </p>
+        <div class="hero-ctas">
+            <a asp-action="Create" asp-controller="Reservations" class="btn btn-primary">
+                <span>Book a Reservation<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            </a>
+            <a asp-action="Index" asp-controller="Reservations" class="btn btn-outline-secondary">
+                <span>View Availability</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Four pillars -->
+<section id="experience" class="section-padding">
+    <div class="container-site">
+        <header class="mb-5 row align-items-center">
+            <div class="col-md-7">
+                <p class="d-flex align-items-center gap-3 text-overline uppercase text-gold">
+                    <span class="gold-line"></span><span>The experience</span>
+                </p>
+                <h2 class="text-h2 font-display text-ink mt-5">Eat, swim, play, stay.</h2>
+            </div>
+            <div class="col-md-5 pt-4">
+                <p class="text-lead text-ink-2">Four pillars, one day. Each is being built around the same idea — hospitality that feels personal, contemporary and unmistakably social.</p>
+            </div>
+        </header>
+        <div class="grid">
+            <!-- Eat -->
+            <div class="pillar-card overflow-hidden rounded-m shadow-card group">
+                <figure>
+                    <div class="pillar-image">
+                        <img src="~/images/eat.jpg" alt="The table, set for a long lunch at Brooklyn Pearl" class="pillar-img" />
+                    </div>
+                </figure>
+                <div class="mt-5 d-flex align-items-baseline justify-content-between gap-4">
+                    <h3 class="font-display text-h3 text-ink">Eat</h3>
+                    <span class="text-caption uppercase text-ink-3">Dining &amp; hospitality</span>
+                </div>
+                <p class="mt-3 max-w-md text-small text-ink-2">Dining and social hospitality — good food, long tables and easy company.</p>
+                <a asp-action="Create" asp-controller="Reservations" class="mt-5 d-inline-flex align-items-center gap-2 text-overline uppercase text-gold">Discover<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </div>
+            <!-- Swim -->
+            <div class="pillar-card overflow-hidden rounded-m shadow-card group">
+                <figure>
+                    <div class="pillar-image">
+                        <img src="~/images/swim.jpg" alt="The water, mid-afternoon at Brooklyn Pearl" class="pillar-img" />
+                    </div>
+                </figure>
+                <div class="mt-5 d-flex align-items-baseline justify-content-between gap-4">
+                    <h3 class="font-display text-h3 text-ink">Swim</h3>
+                    <span class="text-caption uppercase text-ink-3">Water &amp; rest</span>
+                </div>
+                <p class="mt-3 max-w-md text-small text-ink-2">The pool and the water — an afternoon to cool off, slow down and watch the light move.</p>
+                <a asp-action="Index" asp-controller="Reservations" class="mt-5 d-inline-flex align-items-center gap-2 text-overline uppercase text-gold">Discover<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </div>
+            <!-- Play -->
+            <div class="pillar-card overflow-hidden rounded-m shadow-card group">
+                <figure>
+                    <div class="pillar-image">
+                        <img src="~/images/play.jpg" alt="Games on the lawn at Brooklyn Pearl" class="pillar-img" />
+                    </div>
+                </figure>
+                <div class="mt-5 d-flex align-items-baseline justify-content-between gap-4">
+                    <h3 class="font-display text-h3 text-ink">Play</h3>
+                    <span class="text-caption uppercase text-ink-3">Recreation &amp; games</span>
+                </div>
+                <p class="mt-3 max-w-md text-small text-ink-2">Space to be loud, to compete and to laugh — recreation and entertainment for every age.</p>
+                <a asp-action="Index" asp-controller="Reservations" class="mt-5 d-inline-flex align-items-center gap-2 text-overline uppercase text-gold">Discover<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </div>
+            <!-- Stay -->
+            <div class="pillar-card overflow-hidden rounded-m shadow-card group">
+                <figure>
+                    <div class="pillar-image">
+                        <img src="~/images/stay.jpg" alt="A room for the evening at Brooklyn Pearl" class="pillar-img" />
+                    </div>
+                </figure>
+                <div class="mt-5 d-flex align-items-baseline justify-content-between gap-4">
+                    <h3 class="font-display text-h3 text-ink">Stay</h3>
+                    <span class="text-caption uppercase text-ink-3">Accommodations</span>
+                </div>
+                <p class="mt-3 max-w-md text-small text-ink-2">A comfortable room to end the day — accommodations for your visit.</p>
+                <a asp-action="Create" asp-controller="Reservations" class="mt-5 d-inline-flex align-items-center gap-2 text-overline uppercase text-gold">Discover<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </div>
+        </div>
+    </div>
+</section>

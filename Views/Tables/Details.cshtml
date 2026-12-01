@@ -1,0 +1,110 @@
+@model DiningTable
+@{
+    ViewData["Title"] = "Table Details";
+}
+
+<h2>Table Details</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @successMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="row">
+            <div class="col-md-6">
+                <h3>Table @Model.TableNumber</h3>
+                <p>
+                    <strong>Capacity:</strong> @Model.Capacity<br />
+                    <strong>Description:</strong> @(string.IsNullOrEmpty(Model.Description) ? "Not specified" : Model.Description)<br />
+                </p>
+                <span class="badge @(Model.IsActive ? "bg-success" : "bg-secondary")">
+                    @(Model.IsActive ? "Active" : "Inactive")
+                </span>
+            </div>
+            <div class="col-md-6 text-end">
+                <a asp-action="Edit" asp-route-id="@Model.TableId" class="btn btn-primary">Edit Table</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                @if (Model.IsActive)
+                {
+                    <form asp-action="Deactivate" asp-route-id="@Model.TableId" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-danger"
+                                onclick="return confirm('Deactivate this table? It will no longer be available for new reservations, but its history is preserved.');">
+                            Deactivate
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-action="Reactivate" asp-route-id="@Model.TableId" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-success">Reactivate</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Reservation History</h3>
+
+<div class="card">
+    <div class="card-body">
+        @if (!Model.Reservations.Any())
+        {
+            <p class="text-muted">No reservations for this table.</p>
+        }
+        else
+        {
+            <table class="table table-striped table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Guest</th>
+                        <th>Date / Time</th>
+                        <th>Party Size</th>
+                        <th class="text-center">Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var reservation in Model.Reservations.OrderByDescending(r => r.StartDateTime))
+                    {
+                        <tr>
+                            <td>@reservation.Guest.FullName()</td>
+                            <td>
+                                @reservation.StartDateTime.ToString("ddd dd MMM yyyy, HH:mm")
+                                - @reservation.EndDateTime.ToString("HH:mm")
+                            </td>
+                            <td>@reservation.PartySize</td>
+                            <td class="text-center">
+                                <span class="badge @GetStatusBadgeClass(reservation.Status)">
+                                    @reservation.Status
+                                </span>
+                            </td>
+                            <td>@reservation.CreatedAt.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+@functions {
+    string GetStatusBadgeClass(ReservationStatus status) => status switch
+    {
+        ReservationStatus.Pending => "bg-warning text-dark",
+        ReservationStatus.Confirmed => "bg-info text-dark",
+        ReservationStatus.CheckedIn => "bg-primary",
+        ReservationStatus.Seated => "bg-secondary",
+        ReservationStatus.Completed => "bg-success",
+        ReservationStatus.Cancelled => "bg-danger",
+        ReservationStatus.NoShow => "bg-dark",
+        _ => "bg-secondary"
+    };
+}

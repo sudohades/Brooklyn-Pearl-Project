@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/BrooklynPearlManagement.Tests/BrooklynPearlManagement.Tests.csproj" />
+  </Folder>
+  <Project Path="BrooklynPearlManagement.csproj" />
+</Solution>

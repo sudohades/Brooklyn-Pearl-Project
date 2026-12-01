@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<h2>Reports</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Daily Report</h5>
+        <p class="card-text">View reservation totals, status breakdown, and occupancy for a selected date.</p>
+        <a asp-action="Daily" class="btn btn-outline-primary">View Daily Report</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Monthly Report</h5>
+        <p class="card-text">View monthly reservation totals, expected guests, status counts, daily distribution, and average party size.</p>
+        <a asp-action="Monthly" class="btn btn-outline-primary">View Monthly Report</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Point-in-Time Occupancy</h5>
+        <p class="card-text">Calculate current table occupancy for a specific date and time.</p>
+        <a asp-action="Occupancy" class="btn btn-outline-primary">View Occupancy</a>
+    </div>
+</div>

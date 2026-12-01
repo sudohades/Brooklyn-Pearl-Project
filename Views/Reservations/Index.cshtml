@@ -1,0 +1,243 @@
+@model ReservationViewModel
+@{
+    ViewData["Title"] = "Reservations";
+    ViewData["ActivePage"] = "Reservations";
+    var reservations = ViewData["Reservations"] as List<Reservation> ?? new List<Reservation>();
+    var guests = ViewData["Guests"] as List<Guest> ?? new List<Guest>();
+    var tables = ViewData["Tables"] as List<DiningTable> ?? new List<DiningTable>();
+    var statuses = ViewData["Statuses"] as Array ?? Enum.GetValues<ReservationStatus>();
+    var totalTableCapacity = ViewData["TotalTableCapacity"] as int? ?? 50;
+    var takenTableIds = ViewData["TakenTableIds"] as List<int> ?? new List<int>();
+    var availableTableCount = ViewData["AvailableTableCount"] as int? ?? 0;
+    var canManage = ViewData["CanManageReservations"] as bool? ?? false;
+    var isAuthenticated = ViewData["IsAuthenticated"] as bool? ?? false;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="text-h2 font-display text-ink mb-1">Reservations</h1>
+        <p class="text-small text-fog mb-0">@(canManage ? "Manage table reservations and seating" : "Check table availability")</p>
+    </div>
+    @if (canManage)
+    {
+        <a asp-action="Create" class="btn btn-gold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>New Reservation</span>
+        </a>
+    }
+</div>
+
+<!-- Table availability summary — visible to everyone -->
+<div class="card p-4 mb-4">
+    <h2 class="text-h3 font-display text-ink mb-3">Table Availability</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="text-center">
+                <div class="text-display font-display text-ink">@totalTableCapacity</div>
+                <div class="text-small text-fog">Total Tables</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <div class="text-display font-display text-ink">@availableTableCount</div>
+                <div class="text-small text-fog">Available</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <div class="text-display font-display text-ink">@takenTableIds.Count</div>
+                <div class="text-small text-fog">Taken</div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-3">
+        @if (takenTableIds.Any())
+        {
+            <span class="text-caption uppercase tracking-[0.2em] text-ink-3">Tables currently taken:</span>
+            <div class="mt-2">
+                @foreach (var tableId in takenTableIds.OrderBy(id => id))
+                {
+                    var table = tables.FirstOrDefault(t => t.TableId == tableId);
+                    var tableLabel = table != null ? $"Table {table.TableNumber}" : $"Table #{tableId}";
+                    <span class="badge bg-ink text-cream me-2 mb-2">@tableLabel</span>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-small text-fog">No tables are currently taken — all @totalTableCapacity tables are available.</p>
+        }
+    </div>
+</div>
+
+@if (canManage)
+{
+    <div class="card p-0">
+        <div class="card-body p-4">
+            @if (TempData["SuccessMessage"] is string successMessage)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @successMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] is string errorMessage)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="Index" method="get" class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <input type="text" name="searchTerm" class="form-control"
+                           placeholder="Guest name or table number"
+                           value="@Model.SearchTerm" />
+                </div>
+                <div class="col-md-2">
+                    <select name="filterGuestId" class="form-select">
+                        <option value="">All Guests</option>
+                        @foreach (var g in guests)
+                        {
+                            if (Model.FilterGuestId == g.GuestId)
+                            {
+                                <option value="@g.GuestId" selected>@g.FullName()</option>
+                            }
+                            else
+                            {
+                                <option value="@g.GuestId">@g.FullName()</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="filterTableId" class="form-select">
+                        <option value="">All Tables</option>
+                        @foreach (var t in tables)
+                        {
+                            if (Model.FilterTableId == t.TableId)
+                            {
+                                <option value="@t.TableId" selected>Table @t.TableNumber</option>
+                            }
+                            else
+                            {
+                                <option value="@t.TableId">Table @t.TableNumber</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="filterStatus" class="form-select">
+                        <option value="">All Statuses</option>
+                        @foreach (var s in statuses)
+                        {
+                            var statusVal = (ReservationStatus)s;
+                            if (Model.FilterStatus == statusVal)
+                            {
+                                <option value="@statusVal" selected>@statusVal</option>
+                            }
+                            else
+                            {
+                                <option value="@statusVal">@statusVal</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="fromDate" class="form-control" value="@Model.FromDate?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="toDate" class="form-control" value="@Model.ToDate?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-gold w-100">Filter</button>
+                    @if (Model.SearchTerm != null || Model.FromDate != null || Model.ToDate != null || Model.FilterGuestId != null || Model.FilterTableId != null || Model.FilterStatus != null)
+                    {
+                        <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Clear</a>
+                    }
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Guest</th>
+                            <th class="text-start">Table</th>
+                            <th class="text-start">Date / Time</th>
+                            <th class="text-center">Party</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!reservations.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-fog py-4">
+                                    <em>No reservations found.</em>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var reservation in reservations)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong class="text-ink">@reservation.Guest.FullName()</strong><br />
+                                        <small class="text-fog">@reservation.Guest.PhoneNumber</small>
+                                    </td>
+                                    <td>Table @reservation.Table.TableNumber</td>
+                                    <td class="text-small text-fog">
+                                        @reservation.StartDateTime.ToString("ddd dd MMM yyyy, HH:mm")
+                                        - @reservation.EndDateTime.ToString("HH:mm")
+                                    </td>
+                                    <td class="text-center">@reservation.PartySize</td>
+                                    <td class="text-center">
+                                        <span class="badge @GetStatusBadgeClass(reservation.Status)">
+                                            @reservation.Status
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a asp-action="Details" asp-route-id="@reservation.ReservationId" class="btn btn-outline-secondary btn-sm">Details</a>
+                                        @if (reservation.Status != ReservationStatus.Cancelled && reservation.Status != ReservationStatus.NoShow)
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@reservation.ReservationId" class="btn btn-outline-secondary btn-sm">Edit</a>
+                                            <form asp-action="Cancel" asp-route-id="@reservation.ReservationId" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-outline-secondary btn-sm"
+                                                        onclick="return confirm('Cancel this reservation?');">
+                                                    Cancel
+                                                </button>
+                                            </form>
+                                            <form asp-action="CheckIn" asp-route-id="@reservation.ReservationId" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-gold btn-sm">Check In</button>
+                                            </form>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@functions {
+    string GetStatusBadgeClass(ReservationStatus status) => status switch
+    {
+        ReservationStatus.Pending => "badge-status-pending",
+        ReservationStatus.Confirmed => "badge-status-confirmed",
+        ReservationStatus.CheckedIn => "badge-status-checkedin",
+        ReservationStatus.Seated => "badge-status-seated",
+        ReservationStatus.Completed => "badge-status-completed",
+        ReservationStatus.Cancelled => "badge-status-cancelled",
+        ReservationStatus.NoShow => "badge-status-noshow",
+        _ => "badge-status-cancelled"
+    };
+}

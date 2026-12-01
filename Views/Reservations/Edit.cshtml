@@ -1,0 +1,123 @@
+@model ReservationViewModel
+@{
+    ViewData["Title"] = "Edit Reservation";
+    ViewData["ActivePage"] = "Reservations";
+    var guests = ViewData["Guests"] as List<Guest> ?? new List<Guest>();
+    var tables = ViewData["Tables"] as List<DiningTable> ?? new List<DiningTable>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="text-h2 font-display text-ink mb-1">Edit Reservation</h1>
+        <p class="text-small text-fog mb-0">Update reservation details</p>
+    </div>
+    <a asp-action="Details" asp-route-id="@Model.ReservationId" class="btn btn-outline-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></path><line x1="12" y1="8" x2="12" y2="16"></line><line x1="12" y1="16" x2="12.01" y2="16"></path></svg>
+        Back to Reservation
+    </a>
+</div>
+
+<div class="card p-4">
+    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            Please correct the following errors:
+            <ul class="mb-0 mt-2">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="ReservationId" />
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <label asp-for="GuestId" class="form-label">Guest</label>
+                <select asp-for="GuestId" class="form-select">
+                    <option value="">Select a guest</option>
+                    @foreach (var g in guests)
+                    {
+                        if (Model.GuestId == g.GuestId)
+                        {
+                            <option value="@g.GuestId" selected>@g.FullName()</option>
+                        }
+                        else
+                        {
+                            <option value="@g.GuestId">@g.FullName()</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="GuestId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TableId" class="form-label">Table</label>
+                <select asp-for="TableId" class="form-select">
+                    <option value="">Select a table</option>
+                    @foreach (var t in tables)
+                    {
+                        if (Model.TableId == t.TableId)
+                        {
+                            <option value="@t.TableId" selected>Table @t.TableNumber</option>
+                        }
+                        else
+                        {
+                            <option value="@t.TableId">Table @t.TableNumber</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="TableId" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ReservationDate" class="form-label">Date</label>
+                <input asp-for="ReservationDate" class="form-control" type="date" />
+                <span asp-validation-for="ReservationDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="StartTime" class="form-label">Start Time</label>
+                <input asp-for="StartTime" class="form-control" type="time" />
+                <span asp-validation-for="StartTime" class="text-danger"></span>
+                <div class="form-text text-fog">End time is calculated automatically (start + 2 hours).</div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="PartySize" class="form-label">Party Size</label>
+                <input asp-for="PartySize" class="form-control" type="number" min="1" />
+                <span asp-validation-for="PartySize" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" class="form-select">
+                    @foreach (var s in Enum.GetValues<ReservationStatus>())
+                    {
+                        if (Model.Status == s)
+                        {
+                            <option value="@s" selected>@s</option>
+                        }
+                        else
+                        {
+                            <option value="@s">@s</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-3">
+            <button type="submit" class="btn btn-gold">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2" aria-hidden="true"><path d="M20 6L9 16L5 12"></path></svg>
+                Save Changes
+            </button>
+            <a asp-action="Details" asp-route-id="@Model.ReservationId" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,26 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "Microsoft.EntityFrameworkCore.Database.Command": "Warning"
+    }
+  },
+  "SeedAccounts": {
+    "Manager": {
+      "Email": "manager@example.local",
+      "Password": "Replace-With-Strong-Development-Password-1!",
+      "FullName": "Resort Manager"
+    },
+    "Receptionist": {
+      "Email": "receptionist@example.local",
+      "Password": "Replace-With-Strong-Development-Password-2!",
+      "FullName": "Resort Receptionist"
+    },
+    "RestaurantStaff": {
+      "Email": "restaurant@example.local",
+      "Password": "Replace-With-Strong-Development-Password-3!",
+      "FullName": "Restaurant Staff Member"
+    }
+  }
+}

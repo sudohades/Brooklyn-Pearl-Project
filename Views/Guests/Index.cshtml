@@ -1,0 +1,107 @@
+@model GuestViewModel
+@{
+    ViewData["Title"] = "Guests";
+    ViewData["ActivePage"] = "Guests";
+    var guests = ViewData["Guests"] as List<Guest> ?? new List<Guest>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="text-h2 font-display text-ink mb-1">Guests</h1>
+        <p class="text-small text-fog mb-0">Manage guest registrations and profiles</p>
+    </div>
+    <a asp-action="Create" class="btn btn-gold">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></path></svg>
+        Register New Guest
+    </a>
+</div>
+
+<div class="card p-0">
+    <div class="card-body p-4">
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @successMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <form asp-action="Index" method="get" class="row g-3 mb-4">
+            <div class="col-md-8">
+                <input type="text" name="searchTerm" class="form-control"
+                       placeholder="Search by name, phone or email"
+                       value="@Model.SearchTerm" />
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-gold w-100">Search</button>
+                @if (!string.IsNullOrEmpty(Model.SearchTerm))
+                {
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Clear</a>
+                }
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th class="text-start">Name</th>
+                        <th class="text-start">Phone</th>
+                        <th class="text-start">Email</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!guests.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-fog py-4">
+                                @if (!string.IsNullOrEmpty(Model.SearchTerm))
+                                {
+                                    <em>No guests found matching "@Model.SearchTerm".</em>
+                                }
+                                else
+                                {
+                                    <em>No guests registered yet.</em>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var guest in guests)
+                        {
+                            <tr>
+                                <td>
+                                    <strong class="text-ink">@guest.FullName()</strong>
+                                </td>
+                                <td class="text-small text-fog">@guest.PhoneNumber</td>
+                                <td class="text-small text-fog">@guest.Email</td>
+                                <td class="text-center">
+                                    <span class="badge @(guest.IsActive ? "badge-status-completed" : "badge-status-cancelled")">
+                                        @(guest.IsActive ? "Active" : "Inactive")
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a asp-action="Details" asp-route-id="@guest.GuestId" class="btn btn-outline-secondary btn-sm">Details</a>
+                                    <a asp-action="Edit" asp-route-id="@guest.GuestId" class="btn btn-outline-secondary btn-sm">Edit</a>
+                                    @if (guest.IsActive)
+                                    {
+                                        <form asp-action="Deactivate" asp-route-id="@guest.GuestId" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm"
+                                                    onclick="return confirm('Deactivate this guest? Their reservation history will be preserved.');">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
